@@ -1,12 +1,24 @@
 
-
-from flask import Flask, render_template, request, redirect, url_for, session
+import os
 import sqlite3
 from datetime import datetime, timedelta
-from werkzeug.security import generate_password_hash, check_password_hash
+
+from flask import (
+    Flask, render_template, request,
+    redirect, url_for, session
+)
+from werkzeug.security import (
+    generate_password_hash,
+    check_password_hash
+)
 
 app = Flask(__name__)
-app.secret_key = "change-this-demo-secret-key"
+
+# SECURITY CONFIGURATION
+app.secret_key = os.environ.get(
+    "SECRET_KEY",
+    "local-development-secret-key"
+)
 
 DATABASE = "brute_force.db"
 MAX_ATTEMPTS = 5
@@ -141,7 +153,6 @@ def login():
 
             message = "Invalid username or password!"
 
-            # Recheck attempts after recording failure
             failed_logs = conn.execute("""
                 SELECT timestamp FROM login_logs
                 WHERE ip_address = ?
@@ -210,12 +221,9 @@ def register():
 
                 conn.commit()
 
-                conn.close()
-
                 return redirect(url_for("login"))
 
             except sqlite3.IntegrityError:
-
                 message = "Username already exists!"
 
             finally:
@@ -266,12 +274,19 @@ def logout():
 
 
 # START APPLICATION
-
 if __name__ == "__main__":
+
     init_db()
 
     from waitress import serve
 
-    serve(app, host="0.0.0.0", port=5000)
+    port = int(os.environ.get("PORT", 5000))
+
+    serve(
+        app,
+        host="0.0.0.0",
+        port=port
+    )
+
 
 
