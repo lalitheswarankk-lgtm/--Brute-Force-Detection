@@ -1,0 +1,89 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cyber Guard - Register</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080d18;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .box {
+            background: #111b2e;
+            padding: 35px;
+            width: 340px;
+            border: 1px solid #164e63;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 0 25px #0891b222;
+        }
+
+        h2 {
+            color: #22d3ee;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 12px 0;
+            background: #080d18;
+            border: 1px solid #164e63;
+            border-radius: 7px;
+            color: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #0891b2;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        a {
+            color: #22d3ee;
+        }
+
+        .message {
+            color: #fb7185;
+            margin: 12px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h2>🛡 CYBER GUARD</h2>
+        <p>Create Your Account</p>
+
+        <form method="POST">
+            <input type="text" name="username"
+                   placeholder="Enter Username" required>
+
+            <input type="password" name="password"
+                   placeholder="Enter Password" required minlength="8">
+
+            <button type="submit">REGISTER</button>
+        </form>
+
+        <p class="message">{{ message }}</p>
+
+        <p>Already registered? <a href="/">Login</a></p>
+    </div>
+</body>
+</html>
